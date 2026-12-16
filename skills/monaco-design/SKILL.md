@@ -16,7 +16,7 @@ Se a skill `ir-alem-sites` estiver disponível e a tarefa for um site, use-a par
 ## Arquivos
 - `assets/tokens.css`: a paleta pronta, com contraste conferido. Copie para o projeto; não invente tons novos.
 - `assets/exemplo-sistema.html` e `assets/exemplo-entrada.html`: onde cada cor entra. Leia o que for parecido com a tarefa antes de mexer. São referência de cor, não modelo de layout a copiar.
-- `assets/grao.png` e `assets/coracao-fundo.svg`: a textura e o coração gigante do fundo vinho.
+- `assets/fundo-coracao.webp` (suave, para o sistema), `assets/fundo-coracao-luz.webp` (mais luz, para login e site) e `assets/grao.png`: as camadas do fundo vinho.
 - `assets/logo-monaco.png`: logo vermelha, fundo transparente. Sobre vinho ou vermelho, use-a toda branca.
 - `assets/icones-monaco.svg`: 125 ícones em um arquivo, chamados pelo nome.
 - `references/icones.md`: nomes de todos os ícones por assunto. Leia antes de escolher um ícone.
@@ -57,8 +57,10 @@ São tetos, não metas. Uma tela de sistema boa costuma ficar perto de 1%.
 | Foco do teclado | `--foco` (petróleo) | vermelho, que parece campo com erro |
 
 ### A folha sobre o vinho
-É a assinatura visual do sistema e está pronta em `assets/exemplo-sistema.html`. A profundidade vem da estrutura: atrás, o vinho com luz, grão e o coração gigante cortado; na frente, a folha lisa.
-- **A textura nunca passa para baixo dos dados.** Grão, luz e coração só aparecem no vinho.
+É a assinatura visual do sistema e está pronta em `assets/exemplo-sistema.html`. A profundidade vem da estrutura: atrás, o vinho em gradiente liso com o coração gigante cortado; na frente, a folha lisa.
+- **Duas intensidades.** Suave no sistema (`--grad-vinho` com `fundo-coracao.webp`). Com mais luz só no login e no site (`--grad-vinho-luz` com `fundo-coracao-luz.webp`): ela chama mais atenção e o texto do menu perde leitura se passar por cima do coração.
+- **Liso, não granulado.** A elegância vem do gradiente sem emenda e da borda do coração, que começa nítida e se dissolve. O `grao.png` é invisível a olho nu e só evita faixas no gradiente escuro. Use-o em `128px` e não aumente a força.
+- **O fundo nunca passa para baixo dos dados.** Luz e coração só aparecem no vinho.
 - **Um coração gigante por tela**, cortado pela borda, tom sobre tom, no pé do menu. Não repita em padrão.
 - **Moldura de 12px** no topo, à direita e embaixo. A folha rola; o menu e o fundo ficam parados.
 - **Sem movimento no fundo.** Animar cansa e pesa em computador simples.
@@ -105,7 +107,7 @@ Toda etiqueta tem ícone, texto e cor, porque nem todos distinguem as cores. Se 
 
 ### Gradiente
 Gradiente bonito anda entre vizinhos. Vermelho direto para amarelo passa por laranja saturado e traz de volta a agressividade.
-- `--grad-marca`: vermelho fundo até o vermelho da logo. Login, capa de site, e-mail. Texto branco por cima só grande (24px ou mais); texto menor vai na parte escura ou fora dele.
+- `--grad-marca`: vermelho fundo até o vermelho da logo. Faixa de site, e-mail. Texto branco por cima só grande (24px ou mais); texto menor vai na parte escura ou fora dele.
 - `--grad-doce`: rosado para pêssego. Bloco de destaque no site ou tela vazia.
 
 No máximo um por tela, e nenhum nas telas de trabalho diário. Nunca atrás de tabela, formulário ou texto longo, nem em botão, texto ou borda: ali ele vira enfeite e dá a "cara de IA". Sem manchas desfocadas nem brilho colorido.

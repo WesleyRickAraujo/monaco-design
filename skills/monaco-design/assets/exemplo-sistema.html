@@ -11,7 +11,7 @@ body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.45 Inter,sy
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--foco);outline-offset:2px}
 /* Vinho por baixo de tudo; a folha clara fica por cima e rola sozinha */
-.app{display:grid;grid-template-columns:232px 1fr;height:100vh;background:url(grao.png),url(coracao-fundo.svg) -190px calc(100% + 130px)/560px no-repeat,var(--grad-vinho),var(--menu-fundo)}
+.app{display:grid;grid-template-columns:232px 1fr;height:100vh;background:url(grao.png) 0 0/128px,url(fundo-coracao.webp) -196px calc(100% + 120px)/600px no-repeat,var(--grad-vinho),var(--menu-fundo)}
 .ic{flex:none}
 aside{padding:24px 14px;overflow-y:auto}
 aside .logo{display:block;width:132px;margin:0 10px 30px;filter:brightness(0) invert(1)}
@@ -52,7 +52,7 @@ tbody tr:hover{background:var(--superficie-2)}
 /* Só quando travou e alguém precisa agir agora */
 .parado{background:var(--parado-fundo);color:var(--parado-texto)}
 /* No celular a moldura sai: o vinho com textura fica só no topo */
-@media(max-width:760px){.app{grid-template-columns:1fr;height:auto;min-height:100vh;grid-template-rows:auto 1fr;background:url(grao.png),var(--grad-vinho),var(--menu-fundo)}aside{padding:14px 16px;display:flex;gap:4px;overflow-x:auto;align-items:center}aside .logo{width:104px;margin:0 10px 0 0}aside a{margin:0;white-space:nowrap;padding:12px}main{margin:0;border-radius:var(--raio-folha) var(--raio-folha) 0 0;box-shadow:none;padding:20px 16px}.resumo{box-shadow:var(--sombra);grid-template-columns:1fr}.resumo div{border-left:0;border-top:1px solid var(--borda)}}
+@media(max-width:760px){.app{grid-template-columns:1fr;height:auto;min-height:100vh;grid-template-rows:auto 1fr;background:url(grao.png) 0 0/128px,var(--grad-vinho),var(--menu-fundo)}aside{padding:14px 16px;display:flex;gap:4px;overflow-x:auto;align-items:center}aside .logo{width:104px;margin:0 10px 0 0}aside a{margin:0;white-space:nowrap;padding:12px}main{margin:0;border-radius:var(--raio-folha) var(--raio-folha) 0 0;box-shadow:none;padding:20px 16px}.resumo{box-shadow:var(--sombra);grid-template-columns:1fr}.resumo div{border-left:0;border-top:1px solid var(--borda)}}
 </style>
 </head>
 <body>

@@ -7,11 +7,15 @@ Cores, ícones e regras visuais para os sites e sistemas da Mônaco Bomboniere, 
 ![Tela recomendada](imagens/tela-recomendada.png)
 
 ## A ideia em cinco linhas
-- **Vinho por baixo de tudo**, que é o vermelho da marca escurecido, com luz, grão e o coração gigante.
-- **Folha clara e lisa por cima**, para os dados aparecerem. A textura nunca passa para baixo deles.
+- **Vinho por baixo de tudo**, que é o vermelho da marca escurecido, em gradiente liso, com o coração gigante que começa nítido e se dissolve.
+- **Folha clara e lisa por cima**, para os dados aparecerem. O fundo nunca passa para baixo deles.
 - **Cantos pequenos e em escala**: 8px na folha, 6px nos blocos, 4px em botões e campos, 3px nas etiquetas.
 - **Vermelho cheio só no botão principal**, um por tela.
 - **Situações em tom suave**, com ícone e texto. Cor cheia só quando algo travou.
+
+## Login, com mais luz
+
+![Tela de login](imagens/login.png)
 
 ## Outras opções estudadas
 Servem de consulta. **Para construir, use a recomendada.**
@@ -44,7 +48,7 @@ cp -r /tmp/monaco-design/skills/monaco-design .claude/skills/
 Depois é só pedir, por exemplo: "melhore o visual da tela de estoque".
 
 ## Usar sem o Claude
-1. Copie `tokens.css`, `grao.png`, `coracao-fundo.svg` (todos em `skills/monaco-design/assets/`) e `icones/icones-monaco.svg` para o projeto.
+1. Copie `tokens.css`, `grao.png`, `fundo-coracao.webp` (e `fundo-coracao-luz.webp`, para o login; todos em `skills/monaco-design/assets/`) e `icones/icones-monaco.svg` para o projeto.
 2. Use as variáveis pelo papel (`var(--acao)`, `var(--menu-fundo)`), nunca a cor solta.
 3. Chame os ícones pelo nome:
 ```html

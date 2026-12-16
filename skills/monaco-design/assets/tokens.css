@@ -82,12 +82,13 @@
   /* Ícones */
   --icone-coracao: var(--marca);
 
-  /* Gradientes: só login, site e tela vazia */
+  /* Gradientes: só site e tela vazia */
   --grad-marca: linear-gradient(150deg, var(--vermelho-700) 0%, var(--vermelho-600) 45%, var(--vermelho-500) 100%);
   --grad-doce: linear-gradient(120deg, var(--vermelho-100) 0%, var(--pessego-100) 100%);
 
-  /* Fundo vinho com luz. O grão e o coração entram por cima, como no exemplo */
-  --grad-vinho: radial-gradient(70% 60% at 0% 0%, #6f2427 0%, transparent 70%), linear-gradient(180deg, #451618 0%, #2d0f11 100%);
+  /* Fundo vinho. O coração e o grão entram por cima, como nos exemplos */
+  --grad-vinho: radial-gradient(85% 70% at 0% 0%, #642023 0%, rgb(100 32 35 / .55) 35%, transparent 78%), linear-gradient(180deg, #431517, #2c0f11);
+  --grad-vinho-luz: radial-gradient(48% 46% at 0% 0%, #8a2b2d 0%, rgb(120 38 40 / .55) 42%, transparent 80%), radial-gradient(60% 50% at 100% 100%, #5a1c1f 0%, transparent 75%), linear-gradient(180deg, #481719, #2a0e10);
 
   /* Cantos: pequenos e em escala. Quanto maior a peça, maior o raio */
   --raio-folha: 8px;

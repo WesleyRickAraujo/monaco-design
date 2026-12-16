@@ -1,6 +1,6 @@
 ---
 name: monaco-design
-description: Design visual (cores, ícones e status) dos sites e sistemas da Mônaco Bomboniere, com menu em vinho, centro neutro e o coração da marca. Use SEMPRE que o pedido for criar, melhorar, modernizar ou revisar o visual de uma tela da Mônaco, como ERP, dashboard, login, relatório, formulário, tabela, site ou landing page, e também quando falarem em cores, paleta, tema, gradiente, contraste, ícone, status, etiqueta de situação, "tela cansativa", "muito vermelho", "muito amarelo", "agressivo", "feio", "deixar mais bonito", "aprimorar o design" ou "cara de IA". Dispare mesmo que a pessoa não cite cor ou ícone. Não use para back-end, SQL ou regra de negócio sem mudança de tela, nem para marcas de outros clientes.
+description: Design visual (cores, ícones e status) dos sites e sistemas da Mônaco Bomboniere, com folha clara sobre fundo vinho e o coração da marca. Use SEMPRE que o pedido for criar, melhorar, modernizar ou revisar o visual de uma tela da Mônaco, como ERP, dashboard, login, relatório, formulário, tabela, site ou landing page, e também quando falarem em cores, paleta, tema, gradiente, contraste, ícone, status, etiqueta de situação, "tela cansativa", "muito vermelho", "muito amarelo", "agressivo", "feio", "deixar mais bonito", "aprimorar o design" ou "cara de IA". Dispare mesmo que a pessoa não cite cor ou ícone. Não use para back-end, SQL ou regra de negócio sem mudança de tela, nem para marcas de outros clientes.
 ---
 
 # Design da Mônaco
@@ -9,13 +9,14 @@ Quem pede ajuda aqui costuma ser desenvolvedor, não designer. Decida as cores p
 
 O problema a resolver: o sistema fica aberto o dia inteiro, e vermelho forte com amarelo forte lado a lado disputam atenção sem parar. No cartaz isso vende. Na tela de trabalho isso cansa, e ainda esconde os alertas de verdade, porque tudo já parece alerta.
 
-**A ideia central: a Mônaco é reconhecida pelo vermelho no lugar certo, não pela quantidade de vermelho.** Menu em vinho, que é o próprio vermelho escurecido; centro neutro, onde os dados respiram; vermelho cheio só na ação principal.
+**A ideia central: a Mônaco é reconhecida pelo vermelho no lugar certo, não pela quantidade de vermelho.** O vinho, que é o próprio vermelho escurecido, fica por baixo de tudo; uma folha clara e lisa fica por cima, onde os dados respiram; vermelho cheio só na ação principal.
 
 Se a skill `ir-alem-sites` estiver disponível e a tarefa for um site, use-a para layout, tipografia e movimento. Em assunto de cor, vale esta.
 
 ## Arquivos
 - `assets/tokens.css`: a paleta pronta, com contraste conferido. Copie para o projeto; não invente tons novos.
 - `assets/exemplo-sistema.html` e `assets/exemplo-entrada.html`: onde cada cor entra. Leia o que for parecido com a tarefa antes de mexer. São referência de cor, não modelo de layout a copiar.
+- `assets/grao.png` e `assets/coracao-fundo.svg`: a textura e o coração gigante do fundo vinho.
 - `assets/logo-monaco.png`: logo vermelha, fundo transparente. Sobre vinho ou vermelho, use-a toda branca.
 - `assets/icones-monaco.svg`: 125 ícones em um arquivo, chamados pelo nome.
 - `references/icones.md`: nomes de todos os ícones por assunto. Leia antes de escolher um ícone.
@@ -44,8 +45,8 @@ São tetos, não metas. Uma tela de sistema boa costuma ficar perto de 1%.
 
 | Elemento | Use | Evite, e por quê |
 |---|---|---|
-| Fundo da página | `--fundo` | branco puro em tudo (ofusca); bege, creme ou rosado (tinge os dados) |
-| Menu lateral | `--menu-fundo`, logo branca, texto em `--menu-texto` | vermelho vivo: fica no canto do olho o dia inteiro |
+| Folha de trabalho | `--fundo` | branco puro em tudo (ofusca); bege, creme ou rosado (tinge os dados) |
+| Menu lateral | sem fundo próprio: deixa ver o vinho de trás; logo branca, texto em `--menu-texto` | vermelho vivo: fica no canto do olho o dia inteiro |
 | Item ativo do menu | `--menu-ativo` com filete de 3px em `--menu-filete` | vermelho cheio, que é só do botão principal |
 | Linha ou item selecionado no centro | `--selecao-fundo` com `--selecao-texto` | amarelo cheio |
 | Botão principal | `--acao` com `--sobre-acao`, um por tela | `#d64545` com letra branca: dá 4,38:1, abaixo do mínimo de 4,5 |
@@ -54,6 +55,17 @@ São tetos, não metas. Uma tela de sistema boa costuma ficar perto de 1%.
 | Número em destaque | `--texto`, com tamanho e peso | valor em vermelho: dinheiro em vermelho parece prejuízo |
 | Texto | `--texto`, `--texto-suave` | preto puro; texto corrido em vermelho |
 | Foco do teclado | `--foco` (petróleo) | vermelho, que parece campo com erro |
+
+### A folha sobre o vinho
+É a assinatura visual do sistema e está pronta em `assets/exemplo-sistema.html`. A profundidade vem da estrutura: atrás, o vinho com luz, grão e o coração gigante cortado; na frente, a folha lisa.
+- **A textura nunca passa para baixo dos dados.** Grão, luz e coração só aparecem no vinho.
+- **Um coração gigante por tela**, cortado pela borda, tom sobre tom, no pé do menu. Não repita em padrão.
+- **Moldura de 12px** no topo, à direita e embaixo. A folha rola; o menu e o fundo ficam parados.
+- **Sem movimento no fundo.** Animar cansa e pesa em computador simples.
+- **No celular** a moldura sai e o vinho fica só no topo.
+
+### Cantos
+Pequenos e em escala, pelas variáveis: folha `--raio-folha` (8px), bloco `--raio-bloco` (6px), botão e campo `--raio-controle` (4px), etiqueta `--raio-etiqueta` (3px). Canto grande e igual em tudo é o que mais denuncia tela pronta. Não use formato de pílula, e não aumente estes valores para "suavizar": a curva grande da tela é a do coração.
 
 ### O amarelo
 `#fdb348` é da marca e continua no mascote, nos selos, no símbolo e nas campanhas. Nas telas ele não vira componente. Quando alguém pedir "um contraste para o vermelho", siga esta ordem:
@@ -102,7 +114,7 @@ No máximo um por tela, e nenhum nas telas de trabalho diário. Nunca atrás de 
 Uma série: `--marca`. Para comparar com o período anterior: atual em `--marca`, anterior em `--cinza-300`. Mais séries, nesta ordem: `--vermelho-500`, `--petroleo-500`, `--pessego-300`, `--vinho-900`, `--cinza-400`. Passou de cinco, agrupe em "Outros". Escreva o nome junto da série, porque nem todos distinguem as cores.
 
 ## Acabamento que anda junto com a cor
-- Um raio de borda por nível (8px em botão e campo, 12px em bloco) e uma sombra só (`--sombra`), ou nenhuma se já houver borda.
+- Uma sombra por nível: `--sombra-folha` na folha, `--sombra` nos blocos. Bloco com sombra não leva borda.
 - Espaço antes de linha: separe grupos com respiro, não com caixa dentro de caixa.
 - Números alinhados à direita com `font-variant-numeric: tabular-nums`.
 - Botão e campo com 44px de altura no toque. Sistema denso, só com mouse, pode descer a 36px.

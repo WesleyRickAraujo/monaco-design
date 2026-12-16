@@ -2,20 +2,32 @@
 
 Cores, ícones e regras visuais para os sites e sistemas da Mônaco Bomboniere, prontos para usar no código e com o Claude.
 
+## Tela recomendada: folha sobre o vinho
+
 ![Tela recomendada](imagens/tela-recomendada.png)
 
-## A ideia em quatro linhas
-- **Menu em vinho**, que é o vermelho da marca escurecido.
-- **Centro neutro**, para os dados aparecerem.
+## A ideia em cinco linhas
+- **Vinho por baixo de tudo**, que é o vermelho da marca escurecido, com luz, grão e o coração gigante.
+- **Folha clara e lisa por cima**, para os dados aparecerem. A textura nunca passa para baixo deles.
+- **Cantos pequenos e em escala**: 8px na folha, 6px nos blocos, 4px em botões e campos, 3px nas etiquetas.
 - **Vermelho cheio só no botão principal**, um por tela.
 - **Situações em tom suave**, com ícone e texto. Cor cheia só quando algo travou.
+
+## Outras opções estudadas
+Servem de consulta. **Para construir, use a recomendada.**
+
+| Uma curva só | Borda de forminha |
+|---|---|
+| ![Uma curva só](imagens/opcoes/uma-curva-so.png) | ![Borda de forminha](imagens/opcoes/borda-de-forminha.png) |
+| Um canto grande só e menu ligado à folha | Borda inspirada no papel de brigadeiro. Boa para cupom, recibo, login e site |
 
 ## O que tem aqui
 
 | Pasta | Conteúdo |
 |---|---|
 | `skills/monaco-design/` | A skill do Claude: regras, paleta, telas de exemplo e verificador |
-| `skills/monaco-design/assets/tokens.css` | Todas as cores, em variáveis CSS |
+| `skills/monaco-design/assets/exemplo-sistema.html` | A tela recomendada em HTML, para abrir e copiar |
+| `skills/monaco-design/assets/tokens.css` | Cores, cantos e sombras, em variáveis CSS |
 | `icones/` | 125 ícones em SVG, separados e em arquivo único |
 | `imagens/` | Telas e catálogo para consulta |
 
@@ -32,7 +44,7 @@ cp -r /tmp/monaco-design/skills/monaco-design .claude/skills/
 Depois é só pedir, por exemplo: "melhore o visual da tela de estoque".
 
 ## Usar sem o Claude
-1. Copie `tokens.css` e `icones/icones-monaco.svg` para o projeto.
+1. Copie `tokens.css`, `grao.png`, `coracao-fundo.svg` (todos em `skills/monaco-design/assets/`) e `icones/icones-monaco.svg` para o projeto.
 2. Use as variáveis pelo papel (`var(--acao)`, `var(--menu-fundo)`), nunca a cor solta.
 3. Chame os ícones pelo nome:
 ```html

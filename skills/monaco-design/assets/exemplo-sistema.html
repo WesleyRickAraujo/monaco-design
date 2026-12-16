@@ -10,39 +10,40 @@
 body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.45 Inter,system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--foco);outline-offset:2px}
-.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+/* Vinho por baixo de tudo; a folha clara fica por cima e rola sozinha */
+.app{display:grid;grid-template-columns:232px 1fr;height:100vh;background:url(grao.png),url(coracao-fundo.svg) -190px calc(100% + 130px)/560px no-repeat,var(--grad-vinho),var(--menu-fundo)}
 .ic{flex:none}
-aside{background:var(--menu-fundo);padding:24px 14px}
+aside{padding:24px 14px;overflow-y:auto}
 aside .logo{display:block;width:132px;margin:0 10px 30px;filter:brightness(0) invert(1)}
-aside a{display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:2px;border-radius:8px;color:var(--menu-texto);text-decoration:none}
+aside a{display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:2px;border-radius:var(--raio-controle);color:var(--menu-texto);text-decoration:none}
 aside a:hover{background:color-mix(in srgb,var(--menu-ativo) 55%,transparent)}
 aside a[aria-current]{background:var(--menu-ativo);color:var(--menu-ativo-texto);font-weight:600;box-shadow:inset 3px 0 var(--menu-filete)}
 aside a:focus-visible{outline-color:var(--menu-foco);outline-offset:-2px}
-main{padding:28px 36px 40px;min-width:0}
+main{background:var(--fundo);margin:12px 12px 12px 0;padding:24px 30px 30px;border-radius:var(--raio-folha);box-shadow:var(--sombra-folha);min-width:0;overflow-y:auto}
 .topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
 h1{font-size:26px;letter-spacing:-.02em;margin:0}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--borda-campo);background:var(--superficie);border-radius:8px;padding:0 16px;height:44px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--borda-campo);background:var(--superficie);border-radius:var(--raio-controle);padding:0 16px;height:44px;font-weight:600;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--superficie-2)}
 .btn.principal{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao)}
 .btn.principal:hover{background:var(--acao-hover)}
-.resumo{display:grid;grid-template-columns:1.5fr 1fr 1fr;background:var(--superficie);border:1px solid var(--borda);border-radius:12px;margin-bottom:24px;overflow:hidden}
+.resumo{box-shadow:var(--sombra);display:grid;grid-template-columns:1.5fr 1fr 1fr;background:var(--superficie);border-radius:var(--raio-bloco);margin-bottom:24px;overflow:hidden}
 .resumo div{display:flex;align-items:center;gap:16px;padding:20px 22px;border-left:1px solid var(--borda);color:var(--texto-suave)}
 .resumo div:first-child{border:0;color:var(--texto)}
 .resumo p{margin:0}
 .resumo span{display:block;color:var(--texto-suave)}
 .resumo b{color:var(--texto);font-size:28px;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .filtros{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.filtros input,.filtros select{height:44px;border:1px solid var(--borda-campo);border-radius:8px;padding:0 12px;background:var(--superficie)}
+.filtros input,.filtros select{height:44px;border:1px solid var(--borda-campo);border-radius:var(--raio-controle);padding:0 12px;background:var(--superficie)}
 .filtros input{flex:1;min-width:200px}
 ::placeholder{color:var(--texto-suave);opacity:1}
-.caixa{background:var(--superficie);border:1px solid var(--borda);border-radius:12px;overflow-x:auto}
+.caixa{box-shadow:var(--sombra);background:var(--superficie);border-radius:var(--raio-bloco);overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:640px}
 th{background:var(--superficie-2);color:var(--texto-suave);font-weight:600;text-align:left}
 th,td{padding:13px 22px;border-bottom:1px solid var(--borda);white-space:nowrap}
 tbody tr:last-child td{border:0}
 tbody tr:hover{background:var(--superficie-2)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-.st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:6px;font-weight:600;font-size:14px;border:1px solid transparent}
+.st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:var(--raio-etiqueta);font-weight:600;font-size:14px;border:1px solid transparent}
 .concluido{background:var(--concluido-fundo);color:var(--concluido-texto)}
 .concluido .ic{color:var(--concluido-icone)}
 .pendente{background:var(--pendente-fundo);color:var(--pendente-texto)}
@@ -50,7 +51,8 @@ tbody tr:hover{background:var(--superficie-2)}
 .problema{background:var(--problema-fundo);color:var(--problema-texto);border-color:var(--problema-borda)}
 /* Só quando travou e alguém precisa agir agora */
 .parado{background:var(--parado-fundo);color:var(--parado-texto)}
-@media(max-width:760px){.app{grid-template-columns:1fr}aside{padding:14px 16px;display:flex;gap:4px;overflow-x:auto;align-items:center}aside .logo{width:104px;margin:0 10px 0 0}aside a{margin:0;white-space:nowrap;padding:12px}main{padding:20px 16px}.resumo{grid-template-columns:1fr}.resumo div{border-left:0;border-top:1px solid var(--borda)}}
+/* No celular a moldura sai: o vinho com textura fica só no topo */
+@media(max-width:760px){.app{grid-template-columns:1fr;height:auto;min-height:100vh;grid-template-rows:auto 1fr;background:url(grao.png),var(--grad-vinho),var(--menu-fundo)}aside{padding:14px 16px;display:flex;gap:4px;overflow-x:auto;align-items:center}aside .logo{width:104px;margin:0 10px 0 0}aside a{margin:0;white-space:nowrap;padding:12px}main{margin:0;border-radius:var(--raio-folha) var(--raio-folha) 0 0;box-shadow:none;padding:20px 16px}.resumo{box-shadow:var(--sombra);grid-template-columns:1fr}.resumo div{border-left:0;border-top:1px solid var(--borda)}}
 </style>
 </head>
 <body>

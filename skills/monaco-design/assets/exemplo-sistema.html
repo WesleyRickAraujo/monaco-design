@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: tela de sistema</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* Dados fictícios. Serve de referência de ONDE cada cor entra. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.45 Inter,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.ic{flex:none}
+aside{background:var(--menu-fundo);padding:24px 14px}
+aside .logo{display:block;width:132px;margin:0 10px 30px;filter:brightness(0) invert(1)}
+aside a{display:flex;align-items:center;gap:11px;padding:10px 12px;margin-bottom:2px;border-radius:8px;color:var(--menu-texto);text-decoration:none}
+aside a:hover{background:color-mix(in srgb,var(--menu-ativo) 55%,transparent)}
+aside a[aria-current]{background:var(--menu-ativo);color:var(--menu-ativo-texto);font-weight:600;box-shadow:inset 3px 0 var(--menu-filete)}
+aside a:focus-visible{outline-color:var(--menu-foco);outline-offset:-2px}
+main{padding:28px 36px 40px;min-width:0}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--borda-campo);background:var(--superficie);border-radius:8px;padding:0 16px;height:44px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--superficie-2)}
+.btn.principal{background:var(--acao);border-color:var(--acao);color:var(--sobre-acao)}
+.btn.principal:hover{background:var(--acao-hover)}
+.resumo{display:grid;grid-template-columns:1.5fr 1fr 1fr;background:var(--superficie);border:1px solid var(--borda);border-radius:12px;margin-bottom:24px;overflow:hidden}
+.resumo div{display:flex;align-items:center;gap:16px;padding:20px 22px;border-left:1px solid var(--borda);color:var(--texto-suave)}
+.resumo div:first-child{border:0;color:var(--texto)}
+.resumo p{margin:0}
+.resumo span{display:block;color:var(--texto-suave)}
+.resumo b{color:var(--texto);font-size:28px;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.filtros{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.filtros input,.filtros select{height:44px;border:1px solid var(--borda-campo);border-radius:8px;padding:0 12px;background:var(--superficie)}
+.filtros input{flex:1;min-width:200px}
+::placeholder{color:var(--texto-suave);opacity:1}
+.caixa{background:var(--superficie);border:1px solid var(--borda);border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{background:var(--superficie-2);color:var(--texto-suave);font-weight:600;text-align:left}
+th,td{padding:13px 22px;border-bottom:1px solid var(--borda);white-space:nowrap}
+tbody tr:last-child td{border:0}
+tbody tr:hover{background:var(--superficie-2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:6px;font-weight:600;font-size:14px;border:1px solid transparent}
+.concluido{background:var(--concluido-fundo);color:var(--concluido-texto)}
+.concluido .ic{color:var(--concluido-icone)}
+.pendente{background:var(--pendente-fundo);color:var(--pendente-texto)}
+.andamento{background:var(--andamento-fundo);color:var(--andamento-texto)}
+.problema{background:var(--problema-fundo);color:var(--problema-texto);border-color:var(--problema-borda)}
+/* Só quando travou e alguém precisa agir agora */
+.parado{background:var(--parado-fundo);color:var(--parado-texto)}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{padding:14px 16px;display:flex;gap:4px;overflow-x:auto;align-items:center}aside .logo{width:104px;margin:0 10px 0 0}aside a{margin:0;white-space:nowrap;padding:12px}main{padding:20px 16px}.resumo{grid-template-columns:1fr}.resumo div{border-left:0;border-top:1px solid var(--borda)}}
+</style>
+</head>
+<body>
+<!-- No sistema, use o arquivo icones-monaco.svg em vez de colar os desenhos aqui -->
+<svg style="display:none"><symbol id="inicio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="pedido" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M9 12l.01 0"/><path d="M13 12l2 0"/><path d="M9 16l.01 0"/><path d="M13 16l2 0"/></symbol><symbol id="produto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12l0 9"/><path d="M12 12l-8 -4.5"/><path d="M16 5.25l-8 4.5"/></symbol><symbol id="deposito" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-13l9 -4l9 4v13"/><path d="M13 13h4v8h-10v-6h6"/><path d="M13 21v-9a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v3"/></symbol><symbol id="nota-fiscal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 7l1 0"/><path d="M9 13l6 0"/><path d="M13 17l2 0"/></symbol><symbol id="equipe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol><symbol id="adicionar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></symbol><symbol id="baixar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol><symbol id="sacola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.33 8h11.34a2 2 0 0 1 1.98 2.3l-1.26 8.16a3 3 0 0 1 -2.96 2.54h-6.86a3 3 0 0 1 -2.96 -2.54l-1.26 -8.16a2 2 0 0 1 1.98 -2.3"/><path d="M9 8v-2a3 3 0 0 1 6 0v2"/><path fill="var(--icone-coracao, currentColor)" stroke="none" d="M 14.65 10.24 C 13.58 10.46 12.20 11.82 11.77 13.07 C 11.74 13.16 11.71 13.25 11.70 13.28 C 11.69 13.32 11.67 13.31 11.55 13.15 C 10.93 12.35 9.94 11.68 9.25 11.58 C 8.10 11.43 7.27 12.29 7.27 13.63 C 7.27 15.45 8.31 17.12 9.94 17.95 C 10.44 18.20 10.73 18.19 10.99 17.92 C 11.34 17.56 11.32 17.20 10.94 16.75 C 9.91 15.55 9.38 14.32 9.76 14.04 C 10.05 13.82 10.95 14.37 11.88 15.32 C 12.20 15.65 12.27 15.69 12.42 15.59 C 12.50 15.55 12.51 15.53 12.63 15.16 C 12.98 14.06 13.42 13.34 13.99 12.95 C 14.63 12.51 15.19 12.98 14.98 13.78 C 14.59 15.31 13.69 16.73 12.43 17.82 C 11.81 18.35 11.73 18.49 11.87 18.75 C 12.05 19.08 12.36 19.09 12.90 18.76 C 14.89 17.54 16.26 15.52 16.63 13.25 C 16.79 12.30 16.77 11.70 16.56 11.20 C 16.27 10.50 15.43 10.08 14.65 10.24Z"/></symbol><symbol id="pendente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol><symbol id="atencao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></symbol><symbol id="em-entrega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 17h-2v-4m-1 -8h11v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5"/><path d="M3 9l4 0"/></symbol><symbol id="sucesso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></symbol></svg>
+<div class="app">
+<aside><img class="logo" src="logo-monaco.png" alt="Mônaco">
+<a href="#"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#inicio"/></svg>Início</a><a href="#" aria-current="page"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#pedido"/></svg>Pedidos</a><a href="#"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#produto"/></svg>Produtos</a><a href="#"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#deposito"/></svg>Estoque</a><a href="#"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#nota-fiscal"/></svg>Notas fiscais</a><a href="#"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#equipe"/></svg>Clientes</a></aside>
+<main>
+<div class="topo"><h1>Pedidos</h1><button class="btn principal"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#adicionar"/></svg>Novo pedido</button></div>
+<section class="resumo"><div><svg class="ic" width="44" height="44" aria-hidden="true"><use href="#sacola"/></svg><p><span>Vendido hoje</span><b>R$ 18.420,50</b></p></div><div><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#pendente"/></svg><p><span>A separar</span><b>12</b></p></div><div><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#atencao"/></svg><p><span>Com problema</span><b>1</b></p></div></section>
+<div class="filtros"><input aria-label="Buscar" placeholder="Buscar por cliente ou número"><select aria-label="Situação"><option>Todas as situações</option></select><button class="btn"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#baixar"/></svg>Exportar</button></div>
+<div class="caixa"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Situação</th><th class="num">Itens</th><th class="num">Total</th></tr></thead><tbody id="t"></tbody></table></div>
+</main></div>
+<script>
+const s={concluido:['Entregue','sucesso'],pendente:['A separar','pendente'],problema:['Nota rejeitada','atencao'],andamento:['Em rota','em-entrega']};
+document.getElementById('t').innerHTML=[[1048,'Mercadinho Exemplo A','pendente',14,'1.284,90'],[1047,'Doceria Exemplo B','andamento',32,'3.910,00'],[1046,'Cantina Exemplo C','problema',8,'640,25'],[1045,'Empório Exemplo D','concluido',21,'2.075,40'],[1044,'Padaria Exemplo E','concluido',17,'1.490,00'],[1043,'Buffet Exemplo F','concluido',46,'5.320,75'],[1042,'Mercadinho Exemplo G','concluido',11,'982,30']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="st ${r[2]}"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#${s[r[2]][1]}"/></svg>${s[r[2]][0]}</span></td><td class="num">${r[3]}</td><td class="num">R$ ${r[4]}</td></tr>`).join('');
+</script>
+</body></html>

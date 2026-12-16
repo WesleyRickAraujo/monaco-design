@@ -1,0 +1,89 @@
+/* Cores da Mônaco Bomboniere. Direção aprovada: menu em vinho, centro neutro.
+   A tela usa só os nomes da parte 2 (--acao, --fundo, --texto...). A parte 1 é a matéria-prima.
+   Origem: #d64545 é o vermelho medido na logo; #fdb348 é o amarelo medido no símbolo. */
+:root {
+  /* 1. Paleta */
+  --vermelho-500: #d64545; /* o vermelho da logo, intocado */
+  --vermelho-50: #fff4f3;
+  --vermelho-100: #fee6e5;
+  --vermelho-200: #fecdca;
+  --vermelho-300: #faa8a3;
+  --vermelho-400: #ee7974;
+  --vermelho-600: #c43738;
+  --vermelho-700: #a32c2d;
+  --vermelho-800: #772525;
+  --vermelho-900: #4a191a;
+  --vinho-700: #6b2426;
+  --vinho-900: #3d1517;
+  --cinza-50: #f5f5f6;
+  --cinza-100: #eeeeef;
+  --cinza-200: #dfdfe1;
+  --cinza-300: #cfcfd2;
+  --cinza-400: #8c8b8f;
+  --cinza-500: #625e60;
+  --cinza-700: #4f4a4c;
+  --cinza-900: #1f1c1d;
+  --pessego-50: #fef6f0;
+  --pessego-100: #feeadb;
+  --pessego-200: #fed7b8;
+  --pessego-300: #fbc090;
+  --pessego-700: #7c4a25;
+  --petroleo-50: #ecf8f9;
+  --petroleo-100: #d7eff1;
+  --petroleo-500: #337d8a;
+  --petroleo-700: #1d5660;
+  --amarelo-marca: #fdb348; /* só em peça de marca: mascote, selo, campanha. Nunca em componente */
+  --branco: #ffffff;
+
+  /* 2. Papéis */
+  --fundo: var(--cinza-50);
+  --superficie: var(--branco);
+  --superficie-2: var(--cinza-100); /* cabeçalho de tabela, linha sob o mouse */
+  --borda: var(--cinza-200);
+  --borda-campo: var(--cinza-400);
+  --texto: var(--cinza-900);
+  --texto-suave: var(--cinza-500);
+  --link: var(--vermelho-700);
+  --foco: var(--petroleo-500);
+
+  --menu-fundo: var(--vinho-900);
+  --menu-texto: #f1dede;
+  --menu-ativo: var(--vinho-700);
+  --menu-ativo-texto: var(--branco);
+  --menu-filete: var(--vermelho-400);
+  --menu-foco: var(--branco);
+
+  --marca: var(--vermelho-500);
+  --acao: var(--vermelho-600); /* um ponto mais fundo que a logo: branco sobre #d64545 dá só 4,38:1 */
+  --acao-hover: var(--vermelho-700);
+  --sobre-acao: var(--branco);
+  --selecao-fundo: var(--vermelho-100);
+  --selecao-texto: var(--vermelho-800);
+
+  /* Pêssego: o calor do amarelo, só em login, site e tela vazia */
+  --destaque-fundo: var(--pessego-100);
+  --destaque-texto: var(--pessego-700);
+
+  /* Situações: suave por padrão */
+  --concluido-fundo: #e9e9ea;
+  --concluido-texto: var(--cinza-700);
+  --concluido-icone: #21694a;
+  --pendente-fundo: #ffe6b8;
+  --pendente-texto: #5f3a08;
+  --andamento-fundo: #d3ebee;
+  --andamento-texto: #154954;
+  --problema-fundo: #fbdcd6; /* puxado para o alaranjado, para não ser o vermelho da marca */
+  --problema-texto: #8a1f10;
+  --problema-borda: #d9705c;
+  --parado-fundo: #b23a1e; /* cor cheia: só quando algo travou e alguém precisa agir agora */
+  --parado-texto: var(--branco);
+
+  /* Ícones */
+  --icone-coracao: var(--marca);
+
+  /* Gradientes: só login, site e tela vazia */
+  --grad-marca: linear-gradient(150deg, var(--vermelho-700) 0%, var(--vermelho-600) 45%, var(--vermelho-500) 100%);
+  --grad-doce: linear-gradient(120deg, var(--vermelho-100) 0%, var(--pessego-100) 100%);
+
+  --sombra: 0 1px 2px rgb(31 28 29 / .06), 0 6px 20px rgb(31 28 29 / .06);
+}

@@ -13,6 +13,11 @@ Cores, ícones e regras visuais para os sites e sistemas da Mônaco Bomboniere, 
 - **Vermelho cheio só no botão principal**, um por tela.
 - **Situações em tom suave**, com ícone e texto. Cor cheia só quando algo travou.
 
+## Nina, a assistente de IA
+Personalidade, aparência e regras de uso em [`nina/`](nina/README.md).
+
+<img src="nina/imagens/1-cristal-lancamento.jpg" width="240" alt="Nina no lançamento"> <img src="nina/imagens/3-bala-de-goma.jpg" width="240" alt="Nina depois do lançamento">
+
 ## Login, com mais luz
 
 ![Tela de login](imagens/login.png)
@@ -34,6 +39,7 @@ Servem de consulta. **Para construir, use a recomendada.**
 | `skills/monaco-design/assets/tokens.css` | Cores, cantos e sombras, em variáveis CSS |
 | `icones/` | 125 ícones em SVG, separados e em arquivo único |
 | `imagens/` | Telas e catálogo para consulta |
+| `nina/` | Identidade da Nina, a assistente de IA |
 
 ## Instalar a skill
 
